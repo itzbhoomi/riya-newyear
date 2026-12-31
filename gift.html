@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>New Year 2027 · a year in my camera roll</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="locked">
+    <!-- shared illustration symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="bow" viewBox="0 0 100 60">
+                <path fill="currentColor" d="M50 30C40 6 6 0 6 30s34 24 44 0zM50 30c10-24 44-30 44 0S60 54 50 30z" />
+                <path fill="currentColor" d="M44 36 30 60h10l8-18zM56 36 70 60H60l-8-18z" opacity=".85" />
+                <circle cx="50" cy="30" r="6" fill="#FFF9F4" />
+            </symbol>
+            <symbol id="heart" viewBox="0 0 24 22">
+                <path fill="currentColor" d="M12 21C3 14 0 10 0 6a6 6 0 0 1 12-1 6 6 0 0 1 12 1c0 4-3 8-12 15z" />
+            </symbol>
+            <symbol id="spark" viewBox="0 0 40 40">
+                <path fill="currentColor" d="M20 0c2 13 7 18 20 20-13 2-18 7-20 20-2-13-7-18-20-20C13 18 18 13 20 0z" />
+            </symbol>
+            <symbol id="capy" viewBox="0 0 200 150">
+                <ellipse cx="96" cy="98" rx="66" ry="40" fill="#C9A07A" />
+                <rect x="50" y="122" width="14" height="22" rx="6" fill="#B88A62" />
+                <rect x="80" y="126" width="14" height="20" rx="6" fill="#B88A62" />
+                <rect x="112" y="126" width="14" height="20" rx="6" fill="#B88A62" />
+                <rect x="132" y="122" width="14" height="22" rx="6" fill="#B88A62" />
+                <ellipse cx="160" cy="68" rx="30" ry="26" fill="#C9A07A" />
+                <ellipse cx="150" cy="44" rx="7" ry="6" fill="#B88A62" />
+                <circle cx="170" cy="62" r="4" fill="#4a2c3b" />
+                <ellipse cx="186" cy="78" rx="6" ry="4.5" fill="#8a5a3a" />
+                <path d="M170 76q5 4 10 0" fill="none" stroke="#4a2c3b" stroke-width="2" stroke-linecap="round" />
+                <g fill="#F3C6D7">
+                    <circle cx="134" cy="34" r="6" />
+                    <circle cx="142" cy="28" r="6" />
+                    <circle cx="148" cy="37" r="6" />
+                    <circle cx="138" cy="42" r="5" />
+                </g>
+                <circle cx="141" cy="35" r="3.5" fill="#E3B25B" />
+            </symbol>
+            <symbol id="serum" viewBox="0 0 120 160">
+                <rect x="34" y="14" width="52" height="18" rx="4" fill="#713D54" />
+                <rect x="46" y="30" width="28" height="18" fill="#D99AB5" />
+                <rect x="26" y="46" width="68" height="106" rx="18" fill="#FFFDF9" stroke="#713D54" stroke-width="3" />
+                <rect x="32" y="86" width="56" height="60" rx="12" fill="#F3C6D7" />
+                <rect x="38" y="66" width="12" height="4" rx="2" fill="#713D54" opacity=".45" />
+            </symbol>
+            <symbol id="cam-mini" viewBox="0 0 36 28">
+                <rect x="2" y="6" width="32" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M11 6l2.5-3.5h9L25 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="18" cy="16" r="5.5" fill="none" stroke="currentColor" stroke-width="2" />
+                <circle cx="28" cy="11" r="1.4" fill="currentColor" />
+            </symbol>
+            <symbol id="arrow-doodle" viewBox="0 0 90 48">
+                <path d="M6 34 C 24 8, 52 6, 78 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 0" />
+                <path d="M68 14 L 80 25 L 65 29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- 1 · the pink digital camera -->
+    <div id="intro" role="dialog" aria-modal="true" aria-label="Open the camera roll">
+        <svg class="ifl a" viewBox="0 0 100 60" aria-hidden="true">
+            <use href="#bow" />
+        </svg>
+        <svg class="ifl b" viewBox="0 0 100 60" aria-hidden="true">
+            <use href="#bow" />
+        </svg>
+        <svg class="ifl c" viewBox="0 0 40 40" aria-hidden="true">
+            <use href="#spark" />
+        </svg>
+        <svg class="ifl d" viewBox="0 0 24 22" aria-hidden="true">
+            <use href="#heart" />
+        </svg>
+        <svg class="ifl e" viewBox="0 0 40 40" aria-hidden="true">
+            <use href="#spark" />
+        </svg>
+
+        <div class="cam-wrap">
+            <div class="cam" id="cam" aria-hidden="true">
+                <span class="cam-shutter"></span>
+                <span class="cam-strap"></span>
+                <div class="cam-top-bar">
+                    <span class="cam-brand">DIGICAM · 2027</span>
+                    <span class="cam-rec"></span>
+                </div>
+                <div class="cam-screen">
+                    <span class="cam-screen-txt">ARCHIVE 01</span>
+                </div>
+                <div class="cam-flash"></div>
+                <div class="cam-lens">
+                    <div class="cam-lens-inner"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="intro-copy">
+            <h1 class="intro-h">hey, you. ♡</h1>
+            <p class="intro-hand">I made you a little something.</p>
+            <p class="intro-blurb">A collection of blurry pictures, funniest moments, random memories and one girl who
+                I'm really glad I met.</p>
+            <button id="open" class="open" type="button">OPEN MY CAMERA ROLL ♡</button>
+            <p class="intro-hint">scroll down to unroll the film</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- 2 · the horizontal camera roll -->
+        <section class="roll" id="roll" aria-label="Camera roll">
+            <div class="bg" id="bg" aria-hidden="true"></div>
+            <div class="track" id="track">
+                <div class="layer" id="deco" aria-hidden="true"></div>
+                <div class="layer" id="main"></div>
+            </div>
+            <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+                <span>scroll to unroll</span>
+                <span class="cue-arrow">→</span>
+            </div>
+        </section>
+
+        <!-- 3 · the letter -->
+        <section class="letter" id="letter" aria-label="New Year 2027 letter">
+            <div class="letter-inner">
+                <div class="pinned-wrap" id="pinned-wrap">
+                    <span class="pushpin" aria-hidden="true"></span>
+                    <figure class="final-polaroid" id="final-polaroid">
+                        <div class="final-photo-frame" id="final-photo-frame"></div>
+                        <figcaption class="final-cap">our last frame of 2026 · saved forever ♡</figcaption>
+                    </figure>
+                </div>
+
+                <svg class="ribbon" id="letter-ribbon" viewBox="0 0 100 60" aria-hidden="true">
+                    <use href="#bow" />
+                </svg>
+
+                <article class="paper" id="letter-paper">
+                    <div class="paper-crease" aria-hidden="true"></div>
+                    <h2 class="lline">and the best is yet to come... ♡</h2>
+                    <p class="lline">We have so many more pictures to take, places to go, people to gossip about and
+                        memories to make.</p>
+                    <p class="lline">I don't know what this next year has planned for us, but I hope it brings you every
+                        little thing you've been wishing for.</p>
+                    <p class="lline">I hope you laugh until your stomach hurts, meet wonderful people, achieve things
+                        you're proud of and find happiness in the tiniest moments.</p>
+                    <p class="lline">And through all the new memories we're yet to make, I hope you always know that
+                        you'll have me cheering for you.</p>
+                    <p class="lline">Thank you for being a part of my life, for making ordinary days memorable and for
+                        being someone I can laugh with over the most ridiculous things.</p>
+                    <p class="lline">Here's to another year of us, and a million more pictures I'll probably never
+                        delete.</p>
+                    <p class="lline">Happy New Year 2027.</p>
+                    <p class="lline sign">Love you, bbg. ♡</p>
+                </article>
+
+                <div class="last">
+                    <p class="kicker lline">one last thing...</p>
+                    <p class="last-line lline">take more pictures with me this year, okay? 🎀</p>
+                    <button type="button" class="replay-btn" id="replay-btn">↺ rewind the camera roll</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="music-widget" id="music-widget" aria-label="Background music player">
+        <button type="button" class="music-pill" id="music-toggle" aria-expanded="false">
+            <span class="music-disc" aria-hidden="true">♪</span>
+            <span class="music-label">Yaar Mere · Darshan Raval</span>
+            <span class="music-state" id="music-state">play</span>
+        </button>
+        <div class="music-drawer" id="music-drawer" hidden>
+            <iframe
+                id="spotify-embed"
+                title="Yaar Mere by Darshan Raval"
+                src="https://open.spotify.com/embed/track/3yujfoSRbOL3u6mYVI6vKx?utm_source=generator&amp;theme=0"
+                width="300"
+                height="80"
+                frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>
+            <div class="music-links">
+                <a href="https://www.youtube.com/watch?v=k_3fyS41ZLk" target="_blank" rel="noopener noreferrer">open on youtube ↗</a>
+            </div>
+        </div>
+        <audio id="bg-audio" src="yaar-mere.mp3" loop preload="metadata"></audio>
+    </div>
+
+    <div class="meter" id="meter" aria-hidden="true">
+        <svg class="meter-ico" viewBox="0 0 36 28"><use href="#cam-mini" /></svg>
+        <span id="mtxt">roll 00%</span>
+        <div class="bar">
+            <i id="mbar"></i>
+        </div>
+    </div>
+    <div class="flash-fx" id="flash" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

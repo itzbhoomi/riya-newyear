@@ -1,0 +1,1675 @@
+/* ==========================================================================
+   New Year 2027 · A Year in My Camera Roll
+   Pink coquette · Vintage digicam · Editorial scrapbook
+   ========================================================================== */
+
+:root {
+  --baby-pink: #F8DCE8;
+  --soft-blush: #F3C6D7;
+  --dusty-rose: #D99AB5;
+  --cream: #FFF9F4;
+  --paper: #FFFDF9;
+  --warm-cream: #FBF1E8;
+  --burgundy: #713D54;
+  --burgundy-deep: #4E2739;
+  --ink-brown: #6E5049;
+  --ink-soft: #8A6A62;
+
+  /* Taylor Swift subtle era accents */
+  --era-1989: #D4E6F6;
+  --era-1989-ink: #466685;
+  --era-fearless: #F4E1B6;
+  --era-fearless-ink: #8C6A28;
+  --era-lover: #F7D4E4;
+
+  --serif: "Playfair Display", Georgia, serif;
+  --hand: "Caveat", cursive;
+  --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --shadow-soft: 0 14px 36px -14px rgba(113, 61, 84, 0.22);
+  --shadow-card: 0 18px 40px -18px rgba(78, 39, 57, 0.28), 0 2px 6px rgba(113, 61, 84, 0.08);
+  --shadow-lift: 0 26px 48px -18px rgba(78, 39, 57, 0.34), 0 4px 10px rgba(113, 61, 84, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--cream);
+  color: var(--burgundy);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--burgundy);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Subtle film grain overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.045;
+  background-image: radial-gradient(rgba(113, 61, 84, 0.7) 0.6px, transparent 0.6px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+/* Camera flash overlay */
+.flash-fx {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fff9f4 55%, #f8dce8 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1200;
+}
+
+/* ==========================================================================
+   1 · OPENING SCREEN — THE PINK DIGITAL CAMERA
+   ========================================================================== */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 32px 24px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(248, 220, 232, 0.78) 0%, transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(243, 198, 215, 0.65) 0%, transparent 50%),
+    radial-gradient(rgba(217, 154, 181, 0.18) 1px, transparent 1px),
+    var(--cream);
+  background-size: 100% 100%, 100% 100%, 24px 24px, auto;
+  overflow: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#intro.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Floating scrapbook decorations on intro */
+.ifl {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.72;
+  filter: drop-shadow(0 6px 12px rgba(113, 61, 84, 0.12));
+}
+
+.ifl.a {
+  width: 78px;
+  top: 11%;
+  left: 11%;
+  color: var(--dusty-rose);
+  transform: rotate(-14deg);
+  animation: swayA 6s ease-in-out infinite;
+}
+
+.ifl.b {
+  width: 64px;
+  bottom: 13%;
+  right: 11%;
+  color: var(--soft-blush);
+  transform: rotate(16deg);
+  animation: swayB 7.2s ease-in-out infinite;
+}
+
+.ifl.c {
+  width: 30px;
+  top: 19%;
+  right: 19%;
+  color: #D9A760;
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.ifl.d {
+  width: 24px;
+  bottom: 22%;
+  left: 17%;
+  color: var(--dusty-rose);
+  animation: floatY 4.8s ease-in-out infinite;
+}
+
+.ifl.e {
+  width: 20px;
+  top: 44%;
+  left: 24%;
+  color: var(--soft-blush);
+  animation: twinkle 4.4s ease-in-out infinite 1s;
+}
+
+@keyframes swayA {
+  0%, 100% { transform: rotate(-14deg) translateY(0); }
+  50% { transform: rotate(-8deg) translateY(-8px); }
+}
+
+@keyframes swayB {
+  0%, 100% { transform: rotate(16deg) translateY(0); }
+  50% { transform: rotate(22deg) translateY(7px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.92) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.12) rotate(12deg); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-9px) rotate(6deg); }
+}
+
+/* Vintage pink digital camera */
+.cam-wrap {
+  position: relative;
+  perspective: 900px;
+}
+
+.cam {
+  position: relative;
+  width: min(310px, 82vw);
+  height: 194px;
+  border-radius: 30px;
+  background:
+    linear-gradient(160deg, #FCE7F0 0%, #F4C4D7 42%, #E5A5BF 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 26px 48px -18px rgba(113, 61, 84, 0.36),
+    inset 0 2px 10px rgba(255, 255, 255, 0.9),
+    inset 0 -8px 18px rgba(113, 61, 84, 0.16);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.cam:hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+/* Metallic top shutter button */
+.cam-shutter {
+  position: absolute;
+  top: -12px;
+  right: 46px;
+  width: 40px;
+  height: 12px;
+  border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #E7D0DA 100%);
+  border: 1.5px solid rgba(113, 61, 84, 0.2);
+  box-shadow: 0 -2px 6px rgba(113, 61, 84, 0.1);
+}
+
+/* Wrist strap loop */
+.cam-strap {
+  position: absolute;
+  right: -12px;
+  top: 40px;
+  width: 14px;
+  height: 36px;
+  border-radius: 0 10px 10px 0;
+  border: 2.5px solid #D99AB5;
+  border-left: none;
+  background: rgba(255, 249, 244, 0.5);
+}
+
+.cam-top-bar {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cam-brand {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  color: rgba(113, 61, 84, 0.65);
+}
+
+.cam-rec {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #D95B7A;
+  box-shadow: 0 0 0 3px rgba(217, 91, 122, 0.22);
+  animation: recBlink 1.8s ease-in-out infinite;
+}
+
+@keyframes recBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Mini viewfinder / LCD badge on left */
+.cam-screen {
+  position: absolute;
+  left: 22px;
+  bottom: 28px;
+  width: 78px;
+  height: 54px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #533142 0%, #713D54 100%);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.cam-screen::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 6px;
+  border: 1px dashed rgba(248, 220, 232, 0.32);
+}
+
+.cam-screen-txt {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: #F8DCE8;
+  font-weight: 600;
+}
+
+/* Flash window */
+.cam-flash {
+  position: absolute;
+  left: 34px;
+  top: 48px;
+  width: 54px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7EAEF 55%, #DFC8D2 100%);
+  border: 1.5px solid rgba(113, 61, 84, 0.22);
+  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.95);
+}
+
+/* Camera lens */
+.cam-lens {
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  transform: translateY(-44%);
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFFDF9 0%, #E7C8D5 55%, #C991A8 100%);
+  padding: 12px;
+  box-shadow:
+    0 12px 24px -8px rgba(78, 39, 57, 0.35),
+    inset 0 2px 6px rgba(255, 255, 255, 0.95);
+}
+
+.cam-lens-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.55) 0%, transparent 18%),
+    radial-gradient(circle at 65% 68%, rgba(243, 198, 215, 0.35) 0%, transparent 25%),
+    radial-gradient(circle at 50% 50%, #2C1822 0%, #4E2739 48%, #211019 100%);
+  border: 6px solid #713D54;
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* Intro copy */
+.intro-copy {
+  text-align: center;
+  max-width: 480px;
+}
+
+.intro-h {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4.8vw, 3.1rem);
+  letter-spacing: -0.02em;
+  color: var(--burgundy);
+}
+
+.intro-hand {
+  margin: 6px 0 12px;
+  font-family: var(--hand);
+  font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+  color: var(--ink-brown);
+}
+
+.intro-blurb {
+  margin: 0 auto 26px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+
+.open {
+  appearance: none;
+  border: 1.5px solid var(--burgundy);
+  background: var(--burgundy);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  padding: 15px 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -10px rgba(113, 61, 84, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.open:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: var(--burgundy-deep);
+  box-shadow: 0 16px 32px -10px rgba(113, 61, 84, 0.65);
+}
+
+.open:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.intro-hint {
+  margin: 14px 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+}
+
+/* ==========================================================================
+   2 · HORIZONTAL CAMERA ROLL CANVAS
+   ========================================================================== */
+
+.roll {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* Slow-moving scrapbook background layer */
+.bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 4000px;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(rgba(217, 154, 181, 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-wash {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Horizontal track */
+.track {
+  position: relative;
+  height: 100%;
+  width: max-content;
+  display: flex;
+  align-items: stretch;
+  will-change: transform;
+  z-index: 3;
+}
+
+.layer#deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.layer#main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 7vw 0 6vw;
+  gap: 0;
+  z-index: 4;
+}
+
+/* Scroll cue on first screen */
+.scroll-cue {
+  position: fixed;
+  bottom: 26px;
+  left: 30px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: rgba(255, 249, 244, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 154, 181, 0.45);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.scroll-cue.is-visible {
+  opacity: 1;
+}
+
+.cue-arrow {
+  display: inline-block;
+  animation: nudgeRight 1.6s ease-in-out infinite;
+}
+
+@keyframes nudgeRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+/* ==========================================================================
+   SCRAPBOOK SPREADS & CHAPTER LAYOUTS
+   ========================================================================== */
+
+.spread {
+  position: relative;
+  flex: 0 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 44px 48px;
+}
+
+/* Opening editorial title spread */
+.spread-title {
+  width: min(520px, 84vw);
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-right: 64px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.editorial-h {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  line-height: 1.12;
+  color: var(--burgundy);
+}
+
+.editorial-h em {
+  font-style: italic;
+  color: #9A5573;
+}
+
+.editorial-lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-brown);
+  max-width: 38ch;
+}
+
+.hand-note {
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--ink-brown);
+  margin: 0;
+}
+
+.hand-note.lg {
+  font-size: clamp(1.7rem, 2.7vw, 2.25rem);
+}
+
+/* ==========================================================================
+   PHOTO PRESENTATION STYLES (ALL 9 VARIATIONS)
+   ========================================================================== */
+
+.photo-box {
+  position: relative;
+  overflow: hidden;
+  background: var(--baby-pink);
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-box.is-broken {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dusty-rose);
+  font-family: var(--hand);
+  font-size: 1.1rem;
+}
+
+/* 1 · Traditional white Polaroid */
+.polaroid {
+  position: relative;
+  background: #FFFDFB;
+  padding: 13px 13px 44px;
+  border-radius: 3px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(113, 61, 84, 0.08);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  width: var(--w, 255px);
+}
+
+.polaroid:hover {
+  transform: translateY(-8px) rotate(0deg) scale(1.025) !important;
+  box-shadow: var(--shadow-lift);
+  z-index: 20;
+}
+
+.polaroid .cap {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  color: var(--ink-brown);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Washi tape pieces */
+.tape {
+  position: absolute;
+  width: 78px;
+  height: 22px;
+  background: rgba(243, 198, 215, 0.72);
+  border-left: 1px dashed rgba(255, 255, 255, 0.6);
+  border-right: 1px dashed rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 5px rgba(113, 61, 84, 0.09);
+  pointer-events: none;
+  z-index: 8;
+}
+
+.tape.top {
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.tape.corner-l {
+  top: -8px;
+  left: -18px;
+  transform: rotate(-32deg);
+  width: 66px;
+}
+
+.tape.corner-r {
+  top: -8px;
+  right: -18px;
+  transform: rotate(30deg);
+  width: 66px;
+}
+
+.tape.cream {
+  background: rgba(244, 225, 182, 0.68);
+}
+
+.tape.blue {
+  background: rgba(212, 230, 246, 0.78);
+}
+
+/* 2 · Tilted photograph with subtle border */
+.tilted-photo {
+  position: relative;
+  width: var(--w, 265px);
+  padding: 8px;
+  background: #FFFDFB;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.tilted-photo:hover {
+  transform: translateY(-6px) rotate(0deg) scale(1.02) !important;
+  box-shadow: var(--shadow-lift);
+  z-index: 20;
+}
+
+/* 3 · Overlapping cluster */
+.cluster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 520px;
+  height: 560px;
+}
+
+.cluster .polaroid,
+.cluster .tilted-photo {
+  position: absolute;
+}
+
+/* 4 · Horizontal 35mm film strip */
+.film-strip {
+  position: relative;
+  background: #3B222E;
+  padding: 24px 18px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.film-strip::before,
+.film-strip::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 249, 244, 0.85) 0 12px,
+    transparent 12px 26px
+  );
+  opacity: 0.75;
+}
+
+.film-strip::before { top: 7px; }
+.film-strip::after { bottom: 7px; }
+
+.film-frame {
+  position: relative;
+  width: 175px;
+  background: #24131B;
+  padding: 4px;
+  border-radius: 2px;
+}
+
+.film-frame .photo-box {
+  aspect-ratio: 3 / 4;
+}
+
+.film-num {
+  position: absolute;
+  top: -19px;
+  left: 6px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #F4C4D7;
+  font-weight: 600;
+}
+
+/* 5 · Large edge-to-edge editorial photograph */
+.bleed-spread {
+  position: relative;
+  height: 86vh;
+  width: min(440px, 78vw);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.bleed-spread img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.bleed-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 44px 24px 22px;
+  background: linear-gradient(180deg, transparent 0%, rgba(59, 34, 46, 0.72) 100%);
+  color: var(--cream);
+}
+
+.bleed-overlay .hand-note {
+  color: #FFF9F4;
+  font-size: 1.55rem;
+}
+
+/* 6 · Taped onto scrapbook paper */
+.paper-mount {
+  position: relative;
+  background: var(--warm-cream);
+  padding: 26px 24px 28px;
+  border-radius: 2px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(217, 154, 181, 0.35);
+  background-image: linear-gradient(transparent 95%, rgba(217, 154, 181, 0.18) 95%);
+  background-size: 100% 28px;
+}
+
+/* 7 · Contact-sheet grid */
+.contact-sheet {
+  position: relative;
+  background: #FFFDF9;
+  border: 1px solid rgba(113, 61, 84, 0.16);
+  padding: 18px 16px 22px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+  width: 340px;
+}
+
+.contact-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(113, 61, 84, 0.12);
+  padding-bottom: 6px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.contact-cell {
+  position: relative;
+}
+
+.contact-cell .photo-box {
+  aspect-ratio: 3 / 4;
+  border-radius: 2px;
+}
+
+.contact-cell span {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.red-circle {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid #D45C7A;
+  border-radius: 52% 48% 55% 45% / 47% 53% 47% 53%;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* 9 · Digicam LCD date stamp */
+.date-stamp {
+  position: absolute;
+  bottom: 10px;
+  right: 11px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FFAE66;
+  text-shadow: 0 0 6px rgba(255, 130, 50, 0.7), 0 1px 2px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+/* Annotation callout with doodle arrow */
+.annotation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 240px;
+}
+
+.annotation .doodle-arrow {
+  width: 66px;
+  height: 36px;
+  color: var(--dusty-rose);
+}
+
+/* Scrapbook quote page between photo spreads */
+.quote-page {
+  position: relative;
+  width: 340px;
+  padding: 34px 30px;
+  background: var(--paper);
+  border: 1px solid rgba(217, 154, 181, 0.4);
+  box-shadow: var(--shadow-soft);
+  border-radius: 3px;
+}
+
+.quote-page::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(217, 154, 181, 0.45);
+  pointer-events: none;
+}
+
+.quote-page .serif-quote {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.45;
+  color: var(--burgundy);
+}
+
+.quote-page .mini-tag {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+}
+
+/* ==========================================================================
+   6 · THINGS I MANIFEST FOR YOUR UPCOMING YEAR
+   ========================================================================== */
+
+.manifest-spread {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  padding: 40px 64px;
+}
+
+.chapter-intro {
+  width: 310px;
+  flex-shrink: 0;
+}
+
+.chapter-h {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 1.18;
+  color: var(--burgundy);
+}
+
+.chapter-sub {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  color: var(--ink-brown);
+}
+
+.manifest-board {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.m-note {
+  position: relative;
+  width: 268px;
+  padding: 26px 22px 24px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-note:hover {
+  transform: translateY(-6px) rotate(0deg) !important;
+  z-index: 15;
+}
+
+.m-note.sticky-pink {
+  background: linear-gradient(180deg, #FBE6EF 0%, #F7D4E3 100%);
+  border-radius: 2px 2px 18px 2px;
+  transform: rotate(-2.5deg) translateY(-18px);
+}
+
+.m-note.scrap-cream {
+  background: #FFFDF9;
+  border: 1px solid rgba(217, 154, 181, 0.45);
+  border-radius: 4px;
+  transform: rotate(2deg) translateY(22px);
+}
+
+.m-note.lined-blush {
+  background: #FDF1F5;
+  background-image: linear-gradient(transparent 94%, rgba(217, 154, 181, 0.25) 94%);
+  background-size: 100% 24px;
+  border-radius: 3px;
+  transform: rotate(-1.6deg) translateY(-12px);
+}
+
+.m-note.gold-card {
+  background: linear-gradient(155deg, #FFFDF7 0%, #FBF0DF 100%);
+  border: 1px solid rgba(217, 174, 108, 0.45);
+  border-radius: 4px;
+  transform: rotate(2.4deg) translateY(16px);
+}
+
+.m-note h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.m-note p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ink-brown);
+}
+
+.m-illus {
+  display: block;
+  margin: 14px auto 0;
+  filter: drop-shadow(0 6px 10px rgba(113, 61, 84, 0.12));
+}
+
+.m-illus.capy { width: 106px; height: 78px; }
+.m-illus.serum { width: 64px; height: 84px; }
+
+/* ==========================================================================
+   7 · THE TAYLOR SWIFT CORNER
+   ========================================================================== */
+
+.ts-spread {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  height: auto;
+  min-height: 68vh;
+  padding: 44px 72px;
+  margin: 0 24px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 14% 22%, rgba(247, 212, 228, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 56% 78%, rgba(212, 230, 246, 0.62) 0%, transparent 48%),
+    radial-gradient(circle at 88% 26%, rgba(244, 225, 182, 0.52) 0%, transparent 46%),
+    rgba(255, 253, 249, 0.82);
+  border: 1px solid rgba(217, 154, 181, 0.32);
+  box-shadow: var(--shadow-soft);
+}
+
+.ts-intro {
+  width: 310px;
+  flex-shrink: 0;
+}
+
+.era-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.era-pill {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.era-pill.lover { background: var(--era-lover); color: var(--burgundy); }
+.era-pill.blue { background: var(--era-1989); color: var(--era-1989-ink); }
+.era-pill.gold { background: var(--era-fearless); color: var(--era-fearless-ink); }
+
+/* Friendship bracelet */
+.bracelet {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 22px 0 6px;
+  padding: 8px 0;
+  position: relative;
+}
+
+.bracelet::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(113, 61, 84, 0.25) 10%, rgba(113, 61, 84, 0.25) 90%, transparent);
+  z-index: 0;
+}
+
+.bead {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow:
+    0 3px 6px rgba(113, 61, 84, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85);
+}
+
+.bead.bead-char {
+  background: #FFFDF9;
+  color: var(--burgundy);
+  border: 1px solid rgba(113, 61, 84, 0.18);
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  min-height: 0;
+}
+
+.bead.pink { background: #F3C6D7; width: 14px; height: 14px; }
+.bead.blue { background: #BFE0F7; width: 14px; height: 14px; }
+.bead.gold { background: #E9C77B; width: 14px; height: 14px; }
+
+.ts-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 270px);
+  gap: 20px;
+}
+
+.ts-card {
+  position: relative;
+  padding: 20px 20px 18px;
+  background: rgba(255, 253, 249, 0.92);
+  border-radius: 4px;
+  border: 1px solid rgba(217, 154, 181, 0.35);
+  box-shadow: 0 10px 24px -14px rgba(113, 61, 84, 0.22);
+}
+
+.ts-card.lover { border-top: 3px solid #E5A4C0; transform: rotate(-1.2deg); }
+.ts-card.blue { border-top: 3px solid #9DC5E8; transform: rotate(1.1deg); }
+.ts-card.gold { border-top: 3px solid #DFB969; transform: rotate(-0.8deg); }
+.ts-card.wide { grid-column: span 2; transform: rotate(0.4deg); }
+
+.ts-card p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--burgundy);
+}
+
+/* ==========================================================================
+   8 · OUR GREATEST HITS — INSIDE JOKES
+   ========================================================================== */
+
+.hits-spread {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 40px 56px;
+}
+
+.hit-card {
+  position: relative;
+  width: 284px;
+  padding: 26px 22px 24px;
+  background: #FFFDF9;
+  border: 1px solid rgba(113, 61, 84, 0.14);
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hit-card:hover {
+  transform: translateY(-7px) rotate(0deg) !important;
+  z-index: 20;
+}
+
+.hit-ep {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--dusty-rose);
+  margin-bottom: 6px;
+}
+
+.hit-title {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.hit-body {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.38rem;
+  line-height: 1.34;
+  color: var(--ink-brown);
+}
+
+.sticker {
+  position: absolute;
+  top: -13px;
+  right: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 5px 12px -4px rgba(113, 61, 84, 0.28);
+  transform: rotate(6deg);
+  transition: transform 0.25s ease;
+}
+
+.sticker.pink { background: var(--burgundy); color: var(--cream); }
+.sticker.blush { background: var(--soft-blush); color: var(--burgundy); }
+.sticker.gold { background: var(--era-fearless); color: var(--era-fearless-ink); }
+.sticker.blue { background: var(--era-1989); color: var(--era-1989-ink); }
+
+.hit-card:hover .sticker {
+  transform: rotate(-4deg) scale(1.08);
+}
+
+/* ==========================================================================
+   9 · THINGS THAT ARE SO US
+   ========================================================================== */
+
+.us-spread {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding: 44px 72px 44px 56px;
+}
+
+.us-list {
+  display: grid;
+  grid-template-columns: repeat(2, 275px);
+  gap: 18px 24px;
+}
+
+.us-item {
+  position: relative;
+  padding: 16px 18px 16px 22px;
+  background: rgba(255, 253, 249, 0.92);
+  border-left: 3px solid var(--dusty-rose);
+  border-radius: 0 6px 6px 0;
+  box-shadow: 0 10px 22px -14px rgba(113, 61, 84, 0.2);
+}
+
+.us-item p {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.38rem;
+  line-height: 1.3;
+  color: var(--ink-brown);
+}
+
+.us-item:nth-child(odd) { transform: rotate(-1.2deg); }
+.us-item:nth-child(even) { transform: rotate(1.1deg) translateY(8px); }
+
+/* Floating parallax decorations inside #deco */
+.deco-el {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   10 · THE FINAL ENDING — THE LETTER
+   ========================================================================== */
+
+section.letter {
+  position: relative;
+  min-height: 100vh;
+  padding: 110px 24px 130px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(248, 220, 232, 0.55) 0%, transparent 55%),
+    radial-gradient(rgba(217, 154, 181, 0.16) 1px, transparent 1px),
+    linear-gradient(180deg, var(--cream) 0%, #FAF0E6 100%);
+  background-size: 100% 100%, 26px 26px, 100% 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.letter-inner {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Pinned final photo */
+.pinned-wrap {
+  position: relative;
+  margin-bottom: 42px;
+}
+
+.pushpin {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #FFEAF2 0%, #D99AB5 55%, #713D54 100%);
+  box-shadow: 0 5px 10px rgba(78, 39, 57, 0.35);
+  z-index: 10;
+}
+
+.final-polaroid {
+  margin: 0;
+  width: min(290px, 78vw);
+  background: #FFFDFB;
+  padding: 14px 14px 48px;
+  border-radius: 3px;
+  box-shadow: var(--shadow-lift);
+  border: 1px solid rgba(113, 61, 84, 0.1);
+  transform: rotate(-2deg);
+}
+
+.final-photo-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--baby-pink);
+}
+
+.final-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.final-cap {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  color: var(--ink-brown);
+}
+
+.ribbon {
+  width: 74px;
+  height: 46px;
+  color: var(--dusty-rose);
+  margin-bottom: -18px;
+  position: relative;
+  z-index: 6;
+  filter: drop-shadow(0 6px 12px rgba(113, 61, 84, 0.16));
+}
+
+.paper {
+  position: relative;
+  width: 100%;
+  background: #FFFDF9;
+  padding: clamp(36px, 6vw, 60px) clamp(26px, 6vw, 56px);
+  border-radius: 4px;
+  border: 1px solid rgba(217, 154, 181, 0.42);
+  box-shadow:
+    0 24px 60px -24px rgba(78, 39, 57, 0.28),
+    inset 0 0 0 8px #FFFDF9,
+    inset 0 0 0 9px rgba(243, 198, 215, 0.45);
+  transform-origin: top center;
+}
+
+.paper-crease {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(113, 61, 84, 0.12), transparent);
+  pointer-events: none;
+}
+
+.paper h2 {
+  margin: 0 0 26px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  color: var(--burgundy);
+  text-align: center;
+}
+
+.paper p {
+  margin: 0 0 18px;
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: var(--ink-brown);
+}
+
+.paper p.sign {
+  margin-top: 28px;
+  margin-bottom: 0;
+  font-family: var(--hand);
+  font-size: 2rem;
+  color: var(--burgundy);
+  text-align: right;
+}
+
+.last {
+  margin-top: 54px;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+}
+
+.last-line {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  color: var(--burgundy);
+}
+
+.replay-btn {
+  margin-top: 34px;
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(113, 61, 84, 0.35);
+  color: var(--burgundy);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 11px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.replay-btn:hover {
+  background: var(--baby-pink);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   FLOATING MUSIC WIDGET (Yaar Mere · Darshan Raval)
+   ========================================================================== */
+
+.music-widget {
+  position: fixed;
+  top: 22px;
+  right: 26px;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.music-widget.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.music-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 154, 181, 0.55);
+  box-shadow: 0 10px 24px -12px rgba(113, 61, 84, 0.32);
+  color: var(--burgundy);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-pill:hover {
+  background: #FFF9F4;
+  transform: translateY(-1px);
+}
+
+.music-disc {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--baby-pink);
+  color: var(--burgundy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+}
+
+.music-widget.is-playing .music-disc {
+  animation: spinDisc 4s linear infinite;
+}
+
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-state {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  font-weight: 700;
+}
+
+.music-drawer {
+  background: rgba(255, 253, 249, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 154, 181, 0.5);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 18px 36px -14px rgba(78, 39, 57, 0.32);
+}
+
+.music-drawer iframe {
+  display: block;
+  border-radius: 12px;
+}
+
+.music-links {
+  margin-top: 6px;
+  text-align: right;
+}
+
+.music-links a {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  text-decoration: none;
+}
+
+.music-links a:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   FLOATING CAMERA-ROLL PROGRESS METER
+   ========================================================================== */
+
+.meter {
+  position: fixed;
+  bottom: 24px;
+  right: 26px;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 154, 181, 0.5);
+  box-shadow: 0 10px 24px -12px rgba(113, 61, 84, 0.3);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.meter.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.meter-ico {
+  width: 18px;
+  height: 14px;
+  color: var(--burgundy);
+}
+
+.meter .bar {
+  width: 68px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(217, 154, 181, 0.35);
+  overflow: hidden;
+}
+
+.meter .bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--burgundy);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   RESPONSIVE · TOUCH-FRIENDLY MOBILE HORIZONTAL EXPERIENCE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .roll {
+    height: auto;
+    min-height: 88vh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  .track {
+    height: auto;
+    min-height: 88vh;
+  }
+
+  .layer#main {
+    padding: 36px 24px;
+    align-items: center;
+  }
+
+  .spread {
+    padding: 24px 20px;
+    scroll-snap-align: center;
+  }
+
+  .cluster {
+    min-width: 340px;
+    height: 460px;
+  }
+
+  .polaroid {
+    width: var(--w-sm, 210px);
+  }
+
+  .ts-cards,
+  .us-list {
+    grid-template-columns: 260px;
+  }
+
+  .ts-card.wide {
+    grid-column: span 1;
+  }
+
+  .scroll-cue {
+    bottom: 18px;
+    left: 16px;
+  }
+
+  .meter {
+    bottom: 18px;
+    right: 16px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
